@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TraceX - Universal Malware Analyzer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="results.css">
+</head>
+<body>
+    <!-- Background Effects -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+    
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>TraceX</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#" class="nav-link">API</a>
+                <a href="#" class="nav-link">Contact Us</a>
+                <a href="#" class="btn btn-outline">Sign in</a>
+                <a href="#" class="btn btn-primary">Sign up</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="hero">
+            <div class="hero-icon"><i class="fa-solid fa-radar"></i></div>
+            <h1 class="hero-title">Universal Malware Analyzer</h1>
+            <p class="hero-subtitle">Analyze suspicious files, domains, IPs and URLs to detect malware and other breaches, automatically share them with the security community.</p>
+        </div>
+
+        <div class="scanner-card">
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="file">
+                    <i class="fa-solid fa-file-arrow-up"></i> FILE
+                </button>
+                <button class="tab-btn" data-tab="url">
+                    <i class="fa-solid fa-link"></i> URL
+                </button>
+                <button class="tab-btn" data-tab="search">
+                    <i class="fa-solid fa-magnifying-glass"></i> SEARCH
+                </button>
+            </div>
+
+            <!-- Tab Content: FILE -->
+            <div class="tab-content active" id="tab-file">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="drop-zone-content">
+                        <div class="drop-icon">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                        </div>
+                        <h3>Choose file</h3>
+                        <p>or drag and drop it here</p>
+                        <p class="file-limits">Max file size: 650 MB</p>
+                    </div>
+                    <input type="file" id="file-input" class="hidden-input">
+                </div>
+                <div class="consent-text">
+                    By submitting data above, you are agreeing to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>, and to the <strong>sharing of your Sample submission with the security community</strong>. Please do not submit any personal information; TraceX is not responsible for the contents of your submission.
+                </div>
+            </div>
+
+            <!-- Tab Content: URL -->
+            <div class="tab-content" id="tab-url">
+                <div class="input-container icon-input">
+                    <i class="fa-solid fa-globe input-icon"></i>
+                    <input type="text" id="url-input" class="large-input" placeholder="Search or scan a URL">
+                </div>
+                <div class="action-container">
+                    <button class="btn btn-primary btn-large w-full" id="scan-url-btn">
+                        Scan web address <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                <div class="consent-text text-center">
+                    By submitting data above, you are agreeing to our <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>.
+                </div>
+            </div>
+
+            <!-- Tab Content: SEARCH -->
+            <div class="tab-content" id="tab-search">
+                <div class="input-container icon-input">
+                    <i class="fa-solid fa-magnifying-glass input-icon"></i>
+                    <input type="text" id="search-input" class="large-input" placeholder="URL, IP address, domain, or file hash">
+                </div>
+                <div class="action-container">
+                    <button class="btn btn-primary btn-large w-full" id="search-btn">
+                        Search <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Dashboard (VirusTotal-style) -->
+        <div class="results-card" id="results-card" style="display: none;">
+            <!-- Header: Score + Status -->
+            <div class="results-header">
+                <div class="score-box">
+                    <div class="circular-chart" id="score-chart">
+                        <svg viewBox="0 0 36 36">
+                            <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="circle" id="score-circle" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <text x="18" y="16.5" class="score-text" id="score-text">0</text>
+                            <text x="18" y="24" class="score-subtext">/ 100</text>
+                        </svg>
+                    </div>
+                    <div class="score-label">Risk Score</div>
+                </div>
+                <div class="summary-box">
+                    <div class="status-bar" id="status-bar">
+                        <i class="fa-solid fa-shield-check" id="status-icon"></i>
+                        <span id="status-text">No security vendors flagged this as malicious</span>
+                    </div>
+                    <div class="target-info">
+                        <h3 id="target-name">—</h3>
+                        <div class="target-meta">
+                            <span id="target-id"></span>
+                            <span id="target-size"></span>
+                            <span>|</span>
+                            <span id="target-date"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Tabs -->
+            <div class="results-body">
+                <div class="tabs results-tabs">
+                    <button class="tab-btn results-tab-btn active" data-panel="detection-panel">
+                        <i class="fa-solid fa-shield-virus"></i> DETECTION
+                    </button>
+                    <button class="tab-btn results-tab-btn" data-panel="details-panel">
+                        <i class="fa-solid fa-circle-info"></i> DETAILS
+                    </button>
+                    <button class="tab-btn results-tab-btn" data-panel="behavior-panel">
+                        <i class="fa-solid fa-biohazard"></i> BEHAVIOR
+                    </button>
+                </div>
+
+                <!-- Detection Panel -->
+                <div class="result-panel active" id="detection-panel">
+                    <div class="analysis-content" id="detection-content">
+                        <div class="scanning-loader">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Loading results...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Details Panel -->
+                <div class="result-panel" id="details-panel">
+                    <div class="analysis-content" id="details-content">
+                        <div class="scanning-loader">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Loading details...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Behavior Panel -->
+                <div class="result-panel" id="behavior-panel">
+                    <div class="analysis-content" id="behavior-content">
+                        <div class="scanning-loader">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Loading behavior data...
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <button class="btn btn-outline" id="new-scan-btn">
+                        <i class="fa-solid fa-arrow-left mr-2"></i> New Scan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 TraceX. All rights reserved.</p>
+        <div class="footer-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">About Us</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
